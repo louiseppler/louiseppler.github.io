@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f2ec">
+    <title>DrawTalking Revibed</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="DrawTalking home">
+          <span>DrawTalking (Revibed)</span>
+        </a>
+        <div class="session-label"></span> <!-- center text --></div>
+        <button class="quiet-button" type="button" id="clear-canvas">Clear canvas</button>
+      </header>
+
+      <section class="workspace" aria-label="DrawTalking workspace">
+        <div class="panels-row">
+          <section class="panel semantic-panel" aria-labelledby="semantic-heading">
+            <div class="panel-heading">
+              <div>
+                <h1 id="semantic-heading">Semantic diagram</h1>
+              </div>
+              <br>
+            </div>
+            <div class="diagram-canvas" id="semantic-diagram" aria-label="Semantic command preview" aria-live="polite">
+              <div class="diagram-empty" id="diagram-empty">
+                <br>
+                <p>Your commands appear here.</p>
+                <span>Name drawings, then tell objects what to do.</span>
+              </div>
+              <div class="object-list" id="object-list" hidden></div>
+              <div class="diagram-legend"><span><i class="legend-dot object-dot"></i> object</span><span><i class="legend-dot action-dot"></i> action</span></div>
+            </div>
+          </section>
+
+          <section class="panel transcript-panel" aria-labelledby="transcript-heading">
+            <div class="panel-heading">
+              <div>
+                <h2 id="transcript-heading">Transcript view</h2>
+              </div>
+              <div class="mode-segment" role="group" aria-label="Transcript input mode">
+                <button class="mode-option active" type="button" data-input-mode="write" aria-pressed="true">Write</button>
+                <button class="mode-option" type="button" data-input-mode="dictate" aria-pressed="false">Dictate</button>
+              </div>
+              <button class="mute-button" id="mute-dictation" type="button" hidden aria-pressed="false">Mute</button>
+            </div>
+            <label class="transcript-label" for="transcript-input">Write or dictate a command</label>
+            <textarea id="transcript-input" placeholder="Try “This is a house” or “The cat walks to the house”." rows="4"></textarea>
+            <div class="transcript-footer"><span id="naming-status"><span class="status-dot muted-dot"></span> </span><span class="transcript-actions"><button class="clear-text-button" id="clear-transcript" type="button">Clear text</button><button class="apply-name-button" id="apply-name" type="button" hidden>Name latest strokes</button><button class="apply-name-button" id="run-action" type="button" hidden>Run action</button><button class="apply-name-button" id="arm-rule" type="button" hidden>Arm rule</button></span></div>
+          </section>
+        </div>
+
+        <section class="drawing-section" aria-labelledby="drawing-heading">
+          <div class="drawing-card">
+            <div class="drawing-toolbar" role="toolbar" aria-label="Drawing tools">
+              <div class="tool-group">
+                <button class="tool-button active" type="button" data-tool="pen" aria-pressed="true" aria-label="Pen tool" title="Pen">✎ <span>Pen</span></button>
+                <button class="tool-button" type="button" data-tool="eraser" aria-pressed="false" aria-label="Eraser tool" title="Eraser">⌫ <span>Eraser</span></button>
+              </div>
+              <label class="color-control" for="pen-color"><span>Ink</span><span class="color-swatch" aria-hidden="true"></span><input id="pen-color" type="color" value="#333333" aria-label="Ink color"></label>
+              <span class="toolbar-divider" aria-hidden="true"></span>
+              <label class="size-control" for="pen-size"><span>Size</span><input id="pen-size" type="range" min="2" max="18" value="5"><output id="pen-size-value">5</output></label>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="drawing-canvas" tabindex="-1" aria-label="Drawing canvas. Use a mouse, touch, or pen to draw."></canvas>
+              <div class="canvas-placeholder" id="canvas-placeholder" aria-hidden="true">
+                <span class="placeholder-icon">↗</span>
+                <span>Draw an object, then give it a name.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+
+      <section class="try-examples" aria-labelledby="try-examples-heading">
+          <h2 id="try-examples-heading">Things to try</h2>
+          <ul>
+            <li>“This is a cat.”</li>
+            <li>“The cat walks to the house.”</li>
+            <li>“This butterfly is slow / fast”</li>
+            <li>“The frog moves to the lily pad.”</li>
+            <li>“The cat follows the butterfly.”</li>
+            <li>“The dog flees from the boy.”</li>
+            <li>“The dog jumps, then runs to the ball.”</li>
+            <li>“The blades spin.”</li>
+            <li>“The ball moves up/down/left/right.”</li>
+            <li>“When wind collides with blades, blades rotate.”</li>
+            <li>“When ball collides with wall, wall moves up.”</li>
+            <li></li>
+            <li>“This is a button.”</li>
+            <li>“When the button is pressed, the dog jumps.”</li>
+
+          </ul>
+      </section>
+
+      <footer class="footerbar">
+        <div class="footer-copy">
+          <span><a href="https://arxiv.org/abs/2608.00450">Revibed</a> version of DrawTalking for a <a href="https://peachlab.inf.ethz.ch/teaching/ucpi2026/">seminar</a> at my university</span>
+          <span>Paper available at <a href="https://doi.org/10.1145/3613905.3651089">https://doi.org/10.1145/3613905.3651089</a></span>
+        </div>
+      </footer>
+    </main>
+    <script src="dist/bundle.js" defer></script>
+  </body>
+</html>
