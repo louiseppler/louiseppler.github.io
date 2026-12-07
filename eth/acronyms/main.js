@@ -111,8 +111,11 @@ function main() {
     if(secondList.length == 1) {
         outputStr += "<p class=\"des\"> " + secondList.length + " more entry found. <a href=\"javascript:clearFilters()\"> clear filters?</a></des> ";
     }
-    if(secondList.length > 1) {
+    else if(secondList.length > 1) {
         outputStr += "<p class=\"des\"> " + secondList.length + " more entries found. <a href=\"javascript:clearFilters()\"> clear filters?</a></des> ";
+    }
+    else if(currList.length > 100) {
+        outputStr += "<p class=\"des\"> listing " + currList.length + " acronyms";
     }
 
     console.log(currList);
